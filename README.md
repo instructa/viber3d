@@ -161,7 +161,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 Viber3D stands on the shoulders of giants:
 
-- **[Koota](https://github.com/krispya/koota)** - The ECS library that powers our game architecture
+- **[Koota](https://github.com/pmndrs/koota)** - The ECS library that powers our game architecture
 - **[React Three Fiber](https://github.com/pmndrs/react-three-fiber)** - React renderer for Three.js
 - **[Three.js](https://threejs.org/)** - The core 3D library
 - **[Nuxt](https://nuxt.com/)** & **[UnJS](https://unjs.io/)** - Powering our docs + build system
