@@ -2,11 +2,21 @@ packages:
   - 'templates/*'
   - 'packages/*'
   - 'docs/*'
-ignoredBuiltDependencies:
-  - better-sqlite3
-  - esbuild
-onlyBuiltDependencies:
-  - better-sqlite3
-catalog:
-  '@biomejs/biome': ^1.9.4
-  typescript: ^5.7.3
+
+allowBuilds:
+  # The platform binaries come from the optional dependencies; the scripts are not needed.
+  '@swc/core': false
+  esbuild: false
+  # Only switches to Vue 2, which is not used here.
+  vue-demi: false
+
+overrides:
+  # svgo 4 and css-select 6 (via unbuild > mkdist > cssnano) still ask for ^7.0.0.
+  css-what@<8.1.0: ^8.1.0
+  # @mapbox/node-pre-gyp 2 (via nuxt > nitropack > @vercel/nft) still asks for ^7.4.0.
+  # nft only looks up file paths with it and never unpacks an archive.
+  tar@<8.0.2: ^8.1.10
+  # archiver 8 (via nuxt > nitropack) still asks for readdir-glob 3 and with it minimatch 10.
+  readdir-glob>minimatch: ^11.0.19
+  # @nuxt/content 3 also supports zod 4, but still asks for ^3.25.76.
+  '@nuxt/content>zod': ^4.6.7

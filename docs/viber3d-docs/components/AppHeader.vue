@@ -13,6 +13,7 @@ const { header } = useAppConfig()
   >
     <UContentSearchButton
       v-if="header?.search"
+      :collapsed="false"
       label="Search..."
       variant="outline"
       class="w-full"

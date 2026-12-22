@@ -1,11 +1,9 @@
 <script lang="ts" setup>
-const props = withDefaults(defineProps<{ title?: string, description?: string, headline?: string }>(), {
+// nuxt-og-image drops props that a variable of the same name shadows.
+withDefaults(defineProps<{ title?: string, description?: string, headline?: string }>(), {
   title: 'title',
   description: 'description'
 })
-
-const title = computed(() => (props.title || '').slice(0, 60))
-const description = computed(() => (props.description || '').slice(0, 200))
 </script>
 
 <template>
@@ -52,7 +50,7 @@ const description = computed(() => (props.description || '').slice(0, 200))
       </defs>
     </svg>
 
-    <div class="pl-[100px]">
+    <div class="flex flex-col pl-[100px]">
       <p
         v-if="headline"
         class="uppercase text-[24px] text-[#00DC82] mb-4 font-semibold"
@@ -63,13 +61,13 @@ const description = computed(() => (props.description || '').slice(0, 200))
         v-if="title"
         class="m-0 text-[75px] font-semibold mb-4 text-white flex items-center"
       >
-        <span>{{ title }}</span>
+        <span>{{ title.slice(0, 60) }}</span>
       </h1>
       <p
         v-if="description"
         class="text-[32px] text-[#E4E4E7] leading-tight w-[700px]"
       >
-        {{ description }}
+        {{ description.slice(0, 200) }}
       </p>
     </div>
   </div>

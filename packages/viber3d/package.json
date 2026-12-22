@@ -41,17 +41,16 @@
     "access": "public"
   },
   "dependencies": {
-    "citty": "^0.1.5",
-    "consola": "^3.2.3",
-    "fs-extra": "^11.2.0",
+    "citty": "^0.1.6",
+    "consola": "^3.4.2",
+    "fs-extra": "^11.4.1",
     "giget": "^2.0.0",
-    "pathe": "^1.1.1",
-    "scule": "^1.1.1"
+    "pathe": "^1.1.2"
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^20.11.19",
-    "typescript": "^5.3.3",
-    "unbuild": "^2.0.0"
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "unbuild": "^3.6.1"
   }
 }
